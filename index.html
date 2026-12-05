@@ -3,58 +3,368 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bienvenue</title>
+  <meta name="theme-color" content="#17251e">
+  <meta name="description" content="La Table d'Olive : une cuisine de saison généreuse, préparée avec des produits frais. Découvrez notre menu et réservez votre table.">
+  <title>La Table d'Olive — Cuisine de saison</title>
   <style>
     :root {
       color-scheme: light;
-      font-family: Arial, sans-serif;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      color: #233027;
+      background: #fbf8f1;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --green: #263b2d;
+      --orange: #c76b3d;
+      --cream: #fbf8f1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
       margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #f4f7fb;
-      color: #172033;
-    }
-
-    main {
-      width: min(90%, 560px);
-      padding: 48px 32px;
-      text-align: center;
-      background: white;
-      border-radius: 16px;
-      box-shadow: 0 12px 40px rgba(23, 32, 51, 0.12);
-    }
-
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(32px, 8vw, 48px);
-    }
-
-    p {
-      margin: 0 0 28px;
-      color: #5d6678;
-      line-height: 1.6;
     }
 
     a {
-      display: inline-block;
-      padding: 12px 20px;
-      border-radius: 8px;
-      background: #2563eb;
+      color: inherit;
+    }
+
+    .topbar {
+      position: absolute;
+      z-index: 1;
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px clamp(22px, 7vw, 100px);
       color: white;
+    }
+
+    .brand {
+      font-family: Georgia, serif;
+      font-size: 23px;
+      font-weight: bold;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: #f0ad72;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    nav a {
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: #f0ad72;
+    }
+
+    .nav-booking {
+      padding: 11px 17px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 3px;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 640px;
+      min-height: min(760px, 92vh);
+      place-items: center;
+      overflow: hidden;
+      background: #26342b;
+      color: white;
+      text-align: center;
+    }
+
+    .hero-image {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      inset: 0;
+      object-fit: cover;
+      object-position: center 54%;
+    }
+
+    .hero::after {
+      position: absolute;
+      content: "";
+      inset: 0;
+      background: linear-gradient(90deg, rgba(17, 26, 20, 0.74), rgba(17, 26, 20, 0.30) 62%, rgba(17, 26, 20, 0.27)),
+        linear-gradient(0deg, rgba(17, 26, 20, 0.36), transparent 55%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: min(760px, 90%);
+      padding-top: 55px;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: #efb17f;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: normal;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(48px, 8vw, 82px);
+      line-height: 1.04;
+    }
+
+    .hero-content > p:not(.eyebrow) {
+      max-width: 520px;
+      margin: 22px auto 30px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 14px 23px;
+      border: 1px solid var(--orange);
+      border-radius: 3px;
+      background: var(--orange);
+      color: white;
+      font-size: 14px;
       font-weight: bold;
       text-decoration: none;
+      transition: background 160ms ease, color 160ms ease;
+    }
+
+    .button:hover {
+      background: #aa542e;
+      border-color: #aa542e;
+    }
+
+    .intro {
+      padding: 82px 24px 76px;
+      text-align: center;
+    }
+
+    .intro h2,
+    .menu h2 {
+      margin: 0;
+      color: var(--green);
+      font-size: clamp(34px, 5vw, 47px);
+    }
+
+    .intro > p:last-child {
+      max-width: 630px;
+      margin: 18px auto 0;
+      color: #687067;
+      line-height: 1.8;
+    }
+
+    .menu {
+      padding: 68px 24px 82px;
+      background: #f1ede3;
+      text-align: center;
+    }
+
+    .menu-grid {
+      display: grid;
+      width: min(990px, 100%);
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin: 38px auto 0;
+      text-align: left;
+    }
+
+    .dish {
+      padding: 26px 24px;
+      border-top: 2px solid #d5a077;
+      background: var(--cream);
+    }
+
+    .dish h3 {
+      margin: 0 0 10px;
+      color: var(--green);
+      font-size: 22px;
+    }
+
+    .dish p {
+      min-height: 48px;
+      margin: 0;
+      color: #687067;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .dish strong {
+      display: block;
+      margin-top: 17px;
+      color: var(--orange);
+      font-size: 15px;
+    }
+
+    .visit {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 58px clamp(24px, 12vw, 160px);
+      background: var(--green);
+      color: white;
+    }
+
+    .visit h2 {
+      margin: 0 0 12px;
+      font-size: 32px;
+    }
+
+    .visit p {
+      margin: 5px 0;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.6;
+    }
+
+    footer {
+      padding: 19px 24px;
+      background: #1c2d22;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        align-items: flex-start;
+        gap: 14px;
+        padding: 20px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 12px 16px;
+      }
+
+      nav a {
+        font-size: 12px;
+      }
+
+      .nav-booking {
+        padding: 8px 10px;
+      }
+
+      .hero {
+        min-height: 620px;
+      }
+
+      .hero-content {
+        padding-top: 74px;
+      }
+
+      .menu-grid {
+        max-width: 420px;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .dish p {
+        min-height: auto;
+      }
+
+      .visit {
+        align-items: flex-start;
+        flex-direction: column;
+      }
     }
   </style>
 </head>
 <body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="La Table d'Olive, accueil">La Table <span>d'Olive</span></a>
+    <nav aria-label="Navigation principale">
+      <a href="#histoire">Notre histoire</a>
+      <a href="#carte">La carte</a>
+      <a class="nav-booking" href="#reservation">Réserver</a>
+    </nav>
+  </header>
+
   <main>
-    <h1>Bienvenue</h1>
-    <p>Cette page a été créée simplement pour commencer.</p>
-    <a href="#">Commencer</a>
+    <section class="hero" aria-labelledby="hero-title">
+      <img
+        class="hero-image"
+        src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=2000&amp;q=85"
+        alt="Un dîner raffiné servi dans un restaurant chaleureux"
+        fetchpriority="high"
+      >
+      <div class="hero-content">
+        <p class="eyebrow">Restaurant · Cuisine de saison</p>
+        <h1 id="hero-title">Le goût des<br>bons moments.</h1>
+        <p>Une cuisine généreuse, des produits frais et une belle table pour se retrouver, tout simplement.</p>
+        <a class="button" href="#carte">Découvrir notre carte</a>
+      </div>
+    </section>
+
+    <section class="intro" id="histoire">
+      <p class="eyebrow">Bienvenue chez nous</p>
+      <h2>Une cuisine sincère, faite maison</h2>
+      <p>À La Table d'Olive, nous célébrons les saisons et les producteurs de notre région. Chaque assiette est préparée avec soin, pour le plaisir de partager un bon repas dans une ambiance conviviale.</p>
+    </section>
+
+    <section class="menu" id="carte">
+      <p class="eyebrow">Les suggestions du chef</p>
+      <h2>À la carte</h2>
+      <div class="menu-grid">
+        <article class="dish">
+          <h3>Velouté du marché</h3>
+          <p>Légumes de saison, crème fraîche et croûtons dorés.</p>
+          <strong>Entrée · 9 €</strong>
+        </article>
+        <article class="dish">
+          <h3>Le plat du moment</h3>
+          <p>Une recette maison inspirée par les arrivages du jour.</p>
+          <strong>Plat · 19 €</strong>
+        </article>
+        <article class="dish">
+          <h3>Douceur maison</h3>
+          <p>Le dessert du chef, gourmand et préparé sur place.</p>
+          <strong>Dessert · 8 €</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="visit" id="reservation">
+      <div>
+        <p class="eyebrow">On vous garde une place ?</p>
+        <h2>À bientôt autour de la table</h2>
+        <p>12 rue des Oliviers · 75000 Paris</p>
+        <p>Du mardi au dimanche · 12h–14h et 19h–22h</p>
+      </div>
+      <a class="button" href="tel:+33123456789">Réserver · 01 23 45 67 89</a>
+    </section>
   </main>
+
+  <footer>La Table d'Olive · Une cuisine de saison, à partager.</footer>
 </body>
 </html>
